@@ -1,6 +1,6 @@
 # More More More Performance! (T3MP)
 
-Version 1.2.5.
+Version 1.2.6.
 
 T3MP reduces repeated work during save loading and simulation. Its runtime
 optimizations preserve simulation decisions and their order. Performance depends
@@ -65,7 +65,7 @@ have been removed. Tube lighting repair does not change movement animation.
 
 # 日本語
 
-バージョン1.2.5。
+バージョン1.2.6。
 
 T3MPはセーブのロードとシミュレーション中の重複処理を減らします。
 ランタイムの最適化はシミュレーションの判断と順序を維持します。

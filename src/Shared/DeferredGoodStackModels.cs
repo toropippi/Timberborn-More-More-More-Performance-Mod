@@ -141,9 +141,7 @@ internal static class DeferredGoodStackModels
                     LoadCompatibility.Unmodified(type.GetMethods(All | BindingFlags.DeclaredOnly).Where(m =>
                         m.Name == "Awake" || m.Name.Contains("Initialize") || m.Name.Contains("Model") ||
                         m.Name.Contains("Material") || m.Name.Contains("Bounds")), _patchOwner,
-                        (method, patchOwner) => LoadCompatibility.ReviewedCacheObserver(method, patchOwner) ||
-                            patchOwner == "local.gpupathinginvestigation.benchmarkprobe" &&
-                            method.DeclaringType?.FullName == "Timberborn.BlockObjectModelSystem.BlockObjectModelController" && method.Name == "UpdateModel");
+                        LoadCompatibility.ReviewedCacheObserver);
                 ComponentSafety.Add(type, safe);
                 if (!safe) Debug.Log("[T3MPLAZYSTACK] native component fallback: " + type.FullName);
             }

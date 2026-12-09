@@ -46,9 +46,7 @@ internal static class InitialNavigationLoad
         }
     }
     private static bool Reviewed() => LoadCompatibility.Reviewed(LoadBodies.InitialNavigation);
-    private static bool CheckCompatibility() => Reviewed() && LoadCompatibility.Unmodified(Protected, Owner,
-        (method, owner) => owner == "local.gpupathinginvestigation.benchmarkprobe" && method.DeclaringType == typeof(RoadNavMeshGraph) &&
-            (method.Name == "ConnectNodes" || method.Name == "DisconnectNodes" || method.Name == "Load"));
+    private static bool CheckCompatibility() => Reviewed() && LoadCompatibility.Unmodified(Protected, Owner);
 
     internal static void Install()
     {
