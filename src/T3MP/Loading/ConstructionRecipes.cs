@@ -50,7 +50,7 @@ internal static partial class ConstructionPlans
             {
                 if (!injection.Prepared)
                 {
-                    injection.Plan = _boundArguments ? Build(injection.Method, (ParameterProvider)_injector._parameterProvider) : GetPlan(injection.Method);
+                    injection.Plan = GetPlan(injection.Method);
                     injection.Prepared = true;
                 }
                 var plan = injection.Plan;
@@ -83,7 +83,7 @@ internal static partial class ConstructionPlans
                 injector._parameterProvider.GetType() != typeof(ParameterProvider))
             { _prepared = true; return; }
             var method = creator._constructorRetriever.GetEligibleConstructor(_type);
-            var plan = method == null ? null : _boundArguments ? Build(method, (ParameterProvider)creator._parameterProvider) : GetPlan(method);
+            var plan = method == null ? null : GetPlan(method);
             _constructor = plan;
             _parameters = (ParameterProvider)creator._parameterProvider;
             _injector = injector;
