@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.2.6 — source cleanup (2026-12-09)
+
+- No behavior change intended. Removed three save-loading compatibility exemptions that named a development-only benchmark patch, and construction-plan code paths the shipped mod never executed (their switches were fixed off).
+- Checked on game 1.1.2.9: every save-loading counter line matches v1.2.5 on the same save. Not re-run on 1.0.13.1.
+
 ## v1.2.5 — game-speed patches always apply (2026-10-10)
 
 - Game 1.1.2.7 silently disabled every game-speed patch, including the x1/x3/x7 speed policy: the raw-IL fingerprints changed with every game rebuild (metadata tokens), although the method bodies were unchanged. All runtime build checks, shape checks, foreign-patch checks, world-load revalidation and native fallbacks are removed. Runtime patches are always applied; a patch that cannot be applied throws out of StartMod, and the game shows its crash screen with a `T3MP:` message.
