@@ -3,7 +3,7 @@
 ## v1.2.6 — source cleanup (2026-12-09)
 
 - No behavior change intended. Removed three save-loading compatibility exemptions that named a development-only benchmark patch, and construction-plan code paths the shipped mod never executed (their switches were fixed off).
-- Checked on game 1.1.2.9: every save-loading counter line matches v1.2.5 on the same save. Not re-run on 1.0.13.1.
+- Checked on game 1.1.2.9: every save-loading counter line matches v1.2.5 on the same save. The release startup check (launch-argument load, menu load and new game) passes on 1.1.2.9 and 1.0.13.1.
 
 ## v1.2.5 — game-speed patches always apply (2026-10-10)
 
